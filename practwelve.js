@@ -8,17 +8,6 @@ let books = JSON.parse(localStorage.getItem("books")) || [
 let issued = JSON.parse(localStorage.getItem("issued")) || [];
 
 
-// Cleanup: remove "Fifty Shades of Grey" and its issue records from saved data
-const removeTitle = "fifty shades of grey";
-const removedIds = books
-  .filter(function (b) { return b.name.trim().toLowerCase() === removeTitle; })
-  .map(function (b) { return b.id; });
-books = books.filter(function (b) { return !removedIds.includes(b.id); });
-issued = issued.filter(function (i) {
-  return !removedIds.includes(i.bookId) && String(i.bookName).trim().toLowerCase() !== removeTitle;
-});
-localStorage.setItem("books", JSON.stringify(books));
-localStorage.setItem("issued", JSON.stringify(issued));
 
 
 const categoryStyle = {
